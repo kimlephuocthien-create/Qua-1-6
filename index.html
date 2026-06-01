@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body{
+    margin:0;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+}
+
+.gift-box{
+    position:relative;
+    width:220px;
+    height:220px;
+    cursor:pointer;
+}
+
+.box{
+    position:absolute;
+    bottom:0;
+    width:220px;
+    height:130px;
+    background:#ff4da6;
+    border-radius:15px;
+    box-shadow:0 0 40px #ff4da6;
+}
+
+.ribbon-v{
+    position:absolute;
+    width:30px;
+    height:130px;
+    background:#ffb3d9;
+    left:95px;
+    bottom:0;
+}
+
+.ribbon-h{
+    position:absolute;
+    width:220px;
+    height:30px;
+    background:#ffb3d9;
+    bottom:50px;
+}
+
+.lid{
+    position:absolute;
+    top:50px;
+    left:-10px;
+    width:240px;
+    height:45px;
+    background:#ff66b3;
+    border-radius:12px;
+    transform-origin:left center;
+    transition:1s;
+}
+
+.open .lid{
+    transform:rotate(-70deg);
+}
+
+.light{
+    position:absolute;
+    width:400px;
+    height:400px;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle,
+    rgba(255,105,180,1),
+    rgba(255,105,180,0.3),
+    transparent);
+    opacity:0;
+    transition:1s;
+}
+
+.show{
+    opacity:1;
+}
+
+.message{
+    position:absolute;
+    top:15%;
+    color:#ffb6d9;
+    font-size:30px;
+    opacity:0;
+    transition:1s;
+    text-shadow:
+    0 0 10px #ff4da6,
+    0 0 20px #ff4da6,
+    0 0 40px #ff4da6;
+}
+
+.particle{
+    position:absolute;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#ff66b3;
+    animation:fly 2s linear forwards;
+}
+
+@keyframes fly{
+    from{
+        transform:translate(0,0);
+        opacity:1;
+    }
+    to{
+        transform:
+        translate(
+        calc((var(--x))*1px),
+        calc((var(--y))*1px));
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="light" id="light"></div>
+
+<div class="message" id="msg">
+Có một điều đặc biệt đang chờ bé ✨
+</div>
+
+<div class="gift-box" id="gift">
+
+<div class="lid"></div>
+
+<div class="box">
+<div class="ribbon-v"></div>
+<div class="ribbon-h"></div>
+</div>
+
+</div>
+
+<script>
+
+const gift=document.getElementById("gift");
+const light=document.getElementById("light");
+const msg=document.getElementById("msg");
+
+gift.onclick=()=>{
+
+gift.classList.add("open");
+
+setTimeout(()=>{
+light.classList.add("show");
+},400);
+
+setTimeout(()=>{
+msg.style.opacity="1";
+},900);
+
+for(let i=0;i<40;i++){
+
+const p=document.createElement("div");
+
+p.className="particle";
+
+p.style.left=
+(window.innerWidth/2)+"px";
+
+p.style.top=
+(window.innerHeight/2)+"px";
+
+p.style.setProperty(
+"--x",
+Math.random()*600-300
+);
+
+p.style.setProperty(
+"--y",
+Math.random()*-500
+);
+
+document.body.appendChild(p);
+
+setTimeout(()=>{
+p.remove();
+},2000);
+
+}
+
+};
+
+</script>
+
+</body>
+</html>
